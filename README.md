@@ -10,6 +10,33 @@ python -m pip install -r requirements.txt
 python -m pytest testes -q
 ```
 
+## Um Transformer resolve o abM melhor que uma RNN?
+
+**Sustentam:** com 40 símbolos, o Transformer mantém 100% nas 3 seeds e a RNN simples cai para 32% a 64%,
+chutando perto do acaso, então nessa configuração o Transformer supera a RNN simples.
+
+**Não sustentam** que o Transformer seja melhor em geral: no teste sem repetição os dois empatam em 100%, a LSTM
+também acerta 100% com 40 símbolos, são só 3 seeds com uma única configuração de hiperparâmetros, e os parâmetros
+são parecidos mas não iguais (12.899 contra 17.379).
+
+## Seeds extras (números do caderno)
+
+O `ponderada.ipynb` roda cada experimento com uma seed, e os números dele estão no `resultados.json`.
+Alguns quadros do caderno pedem 3 seeds, e outros pedem medidas que o notebook não calcula. Esses números vêm do
+`seeds_extras.py`, que usa os mesmos dados, modelos e hiperparâmetros do notebook e não altera nenhum dos dois:
+
+```sh
+python seeds_extras.py   # grava seeds_extras.json
+```
+
+- **Seeds:** a seed 0 usa o mesmo offset do notebook e reproduz os números dele; as seeds 1 e 2 somam 100 e 200 ao offset.
+- **Experimentos:** sem posição e escala 0,1; RNN simples e Transformer com 16 e 40 símbolos; a RNN com 40 símbolos
+  dividida em duas metades pela distância da letra pedida ao fim; e a entrada como número (`x * w + c`, com a = 1,
+  b = 2, c = 3 e M = 4), que é a extensão do caderno.
+- **Diferenças de nomenclatura:** neste notebook a resposta é lida na posição do M, não num token de leitura.
+  O caderno conta camadas e cabeças a partir de 1, e o notebook a partir de 0, então a "camada 2, cabeça 1" do caderno
+  é a `camada1_cabeca0` do `resultados.json`.
+
 ---
 
 ## O que fazer 
