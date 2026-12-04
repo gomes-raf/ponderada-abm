@@ -96,5 +96,32 @@ for comp, bases in BASES.items():
             }
             print(R["rnn_40_seed0_metades"])
 
+
+# ----------------------------------------------------------------------------
+# Extensão do caderno: entrada como número (x * w + c em vez de um vetor por símbolo)
+# a = 1, b = 2, c = 3, ..., M = k + 1. Mesmos offsets do Transformer completo.
+# ----------------------------------------------------------------------------
+class EntradaEscalar(torch.nn.Module):
+    def __init__(self, d):
+        super().__init__()
+        self.lin = torch.nn.Linear(1, d)
+
+    def forward(self, ids):
+        return self.lin((ids + 1).float().unsqueeze(-1))
+
+
+accs = []
+for extra in EXTRAS:
+    off = 1 + extra
+    torch.manual_seed(V["semente"] + off)
+    m = TransformerAbM(K + 1, K, abm.id_m(K), d_modelo=HP["d_modelo"], n_cabecas=HP["n_cabecas"],
+                       n_camadas=HP["n_camadas"], d_ff=HP["d_ff"])
+    m.embedding = EntradaEscalar(HP["d_modelo"])
+    treinar(m, X, y, epocas=HP["epocas"], lr=HP["lr"], tamanho_lote=HP["tamanho_lote"],
+            semente=V["semente"] + off)
+    accs.append(round(acuracia(prever(m, Xt), yt), 4))
+R["entrada_escalar"] = {"seeds": accs}
+print("entrada_escalar", R["entrada_escalar"])
+
 with open("seeds_extras.json", "w", encoding="utf-8") as f:
     json.dump(R, f, indent=2, ensure_ascii=False)
