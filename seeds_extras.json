@@ -1,0 +1,72 @@
+{
+  "matricula": "202510190",
+  "offsets_extras": [
+    0,
+    100,
+    200
+  ],
+  "sem_posicao": {
+    "seeds": [
+      0.448,
+      0.4345,
+      0.4415
+    ],
+    "media": 0.4413
+  },
+  "escala_0.1": {
+    "seeds": [
+      0.522,
+      0.435,
+      0.4375
+    ],
+    "media": 0.4648
+  },
+  "comp_16": {
+    "transformer": {
+      "seeds": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": 17379
+    },
+    "rnn": {
+      "seeds": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": 12899
+    }
+  },
+  "comp_40": {
+    "transformer": {
+      "seeds": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": 17379
+    },
+    "rnn": {
+      "seeds": [
+        0.3565,
+        0.6415,
+        0.32
+      ],
+      "params": 12899
+    }
+  },
+  "rnn_40_seed0_metades": {
+    "perto_do_fim": 0.326,
+    "longe_do_fim": 0.387,
+    "distancias_perto": [
+      2,
+      21
+    ],
+    "distancias_longe": [
+      21,
+      39
+    ]
+  }
+}
